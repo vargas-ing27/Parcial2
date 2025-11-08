@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" 
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"> <head>
+    <title>Gestión de Parqueadero</title>
+    <link rel="stylesheet" type="text/css" href="/css/styles.css"> 
+</head>
+<body>
+    <div class="container"> 
+        <h1>Registros de Entradas y Salidas</h1>
+
+        <table class="product-table"> 
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Placa</th>
+                    <th>Tipo Vehículo</th>
+                    <th>Ubicación</th>
+                    <th>Entrada</th>
+                    <th>Salida</th>
+                    <th sec:authorize="hasAnyAuthority('ROLE_ADMINISTRADOR', 'ROLE_ACOMODADOR')">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="e : ${entradas}">
+                    <td th:text="${e.id}"></td>
+                    <td th:text="${e.placa}"></td>
+                    <td th:text="${e.tipoVehiculo.nombre}"></td> 
+                    <td th:text="${e.ubicacion}"></td>
+                    <td th:text="${e.horaEntradaFormateada}"></td> 
+                    <td th:text="${e.horaSalidaFormateada}"></td>
+                    
+                    <td sec:authorize="hasAnyAuthority('ROLE_ADMINISTRADOR', 'ROLE_ACOMODADOR')">
+                        
+                        <a th:href="@{'/actualizar/ubicacion/' + ${e.id}}">Ubicar</a> 
+                        
+                        <span sec:authorize="hasAuthority('ROLE_ADMINISTRADOR')">
+                            | 
+                            <span th:if="${e.horaSalida == null}">
+                                <a th:href="@{'/registrar/salida/' + ${e.id}}">Dar Salida</a> |
+                            </span>
+                            <a th:href="@{'/eliminar/' + ${e.id}}">Eliminar</a>
+                        </span>
+                        
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <p class="nav-links" sec:authorize="hasAuthority('ROLE_ADMINISTRADOR')">
+            <a th:href="@{/registrar/entrada}">Registrar Nueva Entrada</a>
+        </p>
+  
+        <p class="nav-links">
+            <a th:href="@{/logout}">Cerrar sesión</a>
+        </p>
+
+    </div>
+</body>
+</html>

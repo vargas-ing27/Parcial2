@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Acceso Denegado</title>
+    <link rel="stylesheet" type="text/css" href="/css/styles.css">
+    
+    <style>
+        .error-message {
+            text-align: center;
+            padding-top: 50px; /* Espacio para que no esté pegado arriba */
+            color: #d9534f; /* Color rojo para errores */
+        }
+        .error-message h1 {
+            color: #333; /* Usar el color de texto principal del contenedor */
+            margin-bottom: 20px;
+        }
+        .error-message a {
+            font-size: 1.1em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container error-message">
+        <h1>Acceso Denegado</h1>
+        <p>No tienes permisos</p>
+        <p><a href="/">Volver al inicio</a></p>
+    </div>
+</body>
+</html>

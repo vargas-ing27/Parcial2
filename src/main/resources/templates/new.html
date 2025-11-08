@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Registrar Entrada</title>
+    <link rel="stylesheet" type="text/css" href="/css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Registrar Nueva Entrada</h1>
+
+        <form th:action="@{/guardar/entrada}" th:object="${entrada}" method="post">
+            
+            <div class="form-group">
+                <label for="placa">Placa del Vehículo (máx 6):</label>
+                <input type="text" id="placa" th:field="*{placa}" maxlength="6" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="ubicacion">Ubicación Asignada:</label>
+                <input type="text" id="ubicacion" th:field="*{ubicacion}" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="tipoVehiculo">Tipo de Vehículo:</label>
+                <select id="tipoVehiculo" th:field="*{tipoVehiculo}" required>
+                    <option value="">Seleccione un tipo</option>
+                    <option th:each="tipo : ${tiposVehiculo}" 
+                            th:value="${tipo.id}" 
+                            th:text="${tipo.nombre}">Motocicleta</option>
+                </select>
+            </div>
+            
+            <button type="submit">Guardar Entrada</button>
+        </form>
+
+        <p><a href="/">Volver</a></p>
+    </div>
+</body>
+</html>
